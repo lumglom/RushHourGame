@@ -1,0 +1,54 @@
+{
+  "width": 12,
+  "height": 6,
+  "vehicles": [
+    {
+      "type": "PLAYER",
+      "id": "A",
+      "row": 2,
+      "col": 0,
+      "length": 2,
+      "orientation": "HORIZONTAL"
+    },
+    {
+      "type": "PLAYER",
+      "id": "B",
+      "row": 4,
+      "col": 10,
+      "length": 2,
+      "orientation": "HORIZONTAL"
+    },
+    {
+      "type": "BLOCKING",
+      "id": "X",
+      "row": 1,
+      "col": 4,
+      "length": 3,
+      "orientation": "VERTICAL"
+    },
+    {
+      "type": "BLOCKING",
+      "id": "Y",
+      "row": 3,
+      "col": 7,
+      "length": 2,
+      "orientation": "VERTICAL"
+    },
+    {
+      "type": "BLOCKING",
+      "id": "Z",
+      "row": 0,
+      "col": 6,
+      "length": 2,
+      "orientation": "HORIZONTAL"
+    },
+    {
+      "type": "BLOCKING",
+      "id": "W",
+      "row": 4,
+      "col": 3,
+      "length": 2,
+      "orientation": "HORIZONTAL"
+    }
+  ]
+}

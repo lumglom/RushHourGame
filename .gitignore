@@ -1,0 +1,41 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.kotlin
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# Eclipse & NetBeans & VS Code
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+.vscode/
+
+# OS specifikus fájlok (Mac/Windows)
+.DS_Store
+Thumbs.db
+
+# --- SAJÁT PROJEKT SPECIFIKUS FÁJLOK ---
+# H2 Adatbázis fájlok (A lokális dicsőséglistát nem töltjük fel)
+data/
+*.db
+*.trace.db
