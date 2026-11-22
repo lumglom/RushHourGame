@@ -5,12 +5,15 @@ import rushhour.db.GameRepository;
 import rushhour.engine.GameEngine;
 import rushhour.model.*;
 
+import java.util.List;
+
 /**
  * A program belépési pontja.
  *
  * Feladata:
  * - létrehozza a játékállapotot
  * - beállítja a kezdő fázist
+ * - betölti a pályát fájlból (vagy hiányzó fájl esetén beégetett alapértelmezett pályát használ)
  * - elindítja a játékmotort
  */
 public class Main {
@@ -24,28 +27,27 @@ public class Main {
         state.setPhase(GamePhase.PLAYING);
 
         // --- FÁJL BEOLVASÁSA ---
-        // Létrehozzuk a repository-t, ami a fájlokat kezeli
         GameRepository repo = new GameRepository();
-
-        // Beolvastatjuk az alapértelmezett JSON fájlt
         Board board = repo.loadBoardFromJson("default_board.json");
 
+        // Ha nincs meg vagy hibás a JSON fájl, beégetett alapértelmezett pályán indulunk
         if (board == null) {
-            System.out.println("Kritikus hiba: Nem sikerült betölteni az alapértelmezett pályát!");
-            return; // Kilépünk a programból, ha nincs pálya
+            System.out.println("Figyelem: A bemeneti fájl nem található, alapértelmezett pálya betöltése...");
+            board = new Board(12, 6, List.of(
+                    new PlayerVehicle('A', new Position(2, 0), 2, Orientation.HORIZONTAL),
+                    new PlayerVehicle('B', new Position(3, 10), 2, Orientation.HORIZONTAL),
+                    new BlockingVehicle('X', new Position(1, 5), 3, Orientation.VERTICAL)
+            ));
         }
 
-        // Beadjuk a betöltött táblát az üzleti logikának, a logikát pedig a State-nek
+        // Beadjuk a betöltött (vagy tartalék) táblát az üzleti logikának, a logikát pedig a State-nek
         state.setBoardService(new BoardService(board));
         // -------------------------------------
 
-        // Játékmotor létrehozása
+        // Játékmotor létrehozása és indítása
         GameEngine engine = new GameEngine(state);
-
-        // Játék indítása
         engine.run();
 
         System.out.println("Program terminated.");
     }
-
 }

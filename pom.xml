@@ -23,7 +23,6 @@
             <version>2.10.1</version>
         </dependency>
 
-
         <!-- H2 Adatbázis -->
         <dependency>
             <groupId>com.h2database</groupId>
@@ -53,10 +52,7 @@
             <scope>test</scope>
         </dependency>
 
-
-
     </dependencies>
-
 
     <build>
         <plugins>
@@ -86,6 +82,57 @@
                         </goals>
                     </execution>
                 </executions>
+            </plugin>
+
+            <!-- Belépési pont (Main Class) beállítása a JAR-hoz -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>rushhour.Main</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+
+            <!-- Függőségeket is tartalmazó futtatható JAR (fat JAR) készítése -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>3.6.0</version>
+                <configuration>
+                    <descriptorRefs>
+                        <descriptorRef>jar-with-dependencies</descriptorRef>
+                    </descriptorRefs>
+                    <archive>
+                        <manifest>
+                            <mainClass>rushhour.Main</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>make-assembly</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Checkstyle kódminőség-ellenőrzés -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <configLocation>google_checks.xml</configLocation>
+                    <failsOnError>false</failsOnError>
+                </configuration>
             </plugin>
         </plugins>
     </build>
