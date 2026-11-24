@@ -11,7 +11,7 @@ import java.util.regex.Matcher;
  */
 public class ShowBoardCommand extends Command {
 
-    // JAVÍTVA: Kis 'h' betű, hogy pontosan egyezzen az osztály nevével
+
     public ShowBoardCommand() {
         super(
                 "Pálya megjelenítése (show)",
