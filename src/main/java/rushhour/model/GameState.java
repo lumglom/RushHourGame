@@ -1,11 +1,7 @@
 package rushhour.model;
 
-//Ezt a fájlt még létre kell hoznunk később, de előre beimportáljuk
-// Hiszen a GameState-nek tudnia kell a pályáról (BoardService)
 
 import rushhour.businesslogic.BoardService;
-
-
 
 
 /**

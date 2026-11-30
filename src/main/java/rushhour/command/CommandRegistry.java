@@ -26,11 +26,6 @@ public class CommandRegistry {
         commands.add(new HighScoreCommand());
 
 
-        //commands.add(new MoveCommand());
-        //commands.add(new LoadGameCommand());
-        //commands.add(new AddVehicleCommand());
-
-
         //ide jönnek majd a további parancsok
 
     }
